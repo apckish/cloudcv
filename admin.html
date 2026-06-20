@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - CloudCV</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B2FA0'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='900' font-size='20' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#6B2FA0;--purple-dark:#4A1D6E;--purple-deeper:#2D1150;--purple-light:#f8f6fb;--purple-lighter:#f0edf5;--accent:#FF6B6B}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--purple-lighter);min-height:100vh;color:#1a1a2e;-webkit-font-smoothing:antialiased}
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  width:260px;background:#ffffff;color:#374151;
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;
+  border-right:1px solid #e5e7eb;
+}
+.sidebar-brand{padding:24px;border-bottom:1px solid #e5e7eb}
+.sidebar-brand a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.sidebar-brand .brand-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center}.sidebar-brand .brand-icon img{width:32px;height:auto}
+.sidebar-brand .brand-text{font-size:18px;font-weight:700;color:#111827;letter-spacing:-0.3px}
+.sidebar-brand .admin-badge{font-size:9px;color:#6B2FA0;background:#f3e8ff;padding:2px 8px;border-radius:4px;margin-left:8px;font-weight:700;letter-spacing:.5px}
+.sidebar-nav{flex:1;padding:20px 12px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;
+  font-size:13px;font-weight:500;color:#374151;cursor:pointer;transition:all .2s;margin-bottom:4px;text-decoration:none;
+}
+.nav-item:hover{background:#f3e8ff;color:#6B2FA0}
+.nav-item.active{background:#f3e8ff;color:#6B2FA0}
+.nav-item.active i{color:#6B2FA0}
+.nav-item i{width:18px;text-align:center;font-size:14px;color:#6b7280}
+.nav-item:hover i{color:#6B2FA0}
+.sidebar-footer{padding:16px 12px;border-top:1px solid #e5e7eb}
+
+/* Main */
+.main{margin-left:260px;flex:1;min-height:100vh}
+.main-header{
+  padding:20px 32px;background:#fff;border-bottom:1px solid #e8e4ef;
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;
+  box-shadow:0 1px 3px rgba(45,17,80,0.04);
+}
+.main-header h1{font-size:20px;font-weight:700;color:#1a1a2e}
+.main-header .header-badge{font-size:11px;color:var(--purple);background:var(--purple-light);padding:4px 10px;border-radius:6px;font-weight:600}
+.content{padding:28px 32px}
+
+.panel{display:none}.panel.active{display:block}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:28px}
+.stat-card{
+  background:#fff;border-radius:14px;padding:20px;
+  border:1px solid #e8e4ef;box-shadow:0 2px 8px rgba(45,17,80,0.03);
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.stat-card:hover{box-shadow:0 4px 16px rgba(45,17,80,0.06);transform:translateY(-1px)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--purple);opacity:.6;border-radius:14px 14px 0 0}
+.stat-card .stat-icon{width:36px;height:36px;border-radius:10px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:15px;color:var(--purple)}
+.stat-card .stat-value{font-size:28px;font-weight:800;color:#1a1a2e;letter-spacing:-0.5px}
+.stat-card .stat-label{font-size:12px;color:#6b7280;margin-top:4px;font-weight:500}
+
+/* Table */
+.table-card{background:#fff;border-radius:14px;border:1px solid #e8e4ef;overflow:hidden;box-shadow:0 2px 8px rgba(45,17,80,0.03)}
+.table-toolbar{padding:16px 20px;border-bottom:1px solid #f3f0f7;display:flex;align-items:center;gap:12px}
+.search-input{
+  padding:9px 14px 9px 36px;border:1.5px solid #e8e4ef;border-radius:10px;font-size:13px;
+  font-family:'Inter',sans-serif;outline:none;width:300px;transition:all .2s;
+  background:#fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat 12px center;
+}
+.search-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(107,47,160,0.06);background-color:#fff}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:12px 16px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#8b7fa3;border-bottom:1px solid #f3f0f7;background:#faf8fc;font-weight:600}
+td{padding:12px 16px;font-size:13px;border-bottom:1px solid #f8f6fb}
+tr:hover td{background:#faf8fc}
+.user-email{font-weight:600;color:#1a1a2e}
+.user-name{font-size:11px;color:#6b7280;margin-top:1px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600}
+.badge.active{background:#dcfce7;color:#16a34a}
+.badge.inactive{background:#fee2e2;color:#dc2626}
+.badge.admin{background:#ede9fe;color:var(--purple)}
+.credits-val{font-weight:700;color:#1a1a2e}
+
+.btn-sm{
+  padding:6px 10px;border:1px solid #e8e4ef;border-radius:8px;font-size:11px;font-weight:600;
+  cursor:pointer;transition:all .15s;background:#fff;color:#374151;font-family:'Inter',sans-serif;
+}
+.btn-sm:hover{background:#faf8fc;border-color:#d8b4fe}
+.btn-sm.danger{border-color:#fecaca;color:#dc2626}
+.btn-sm.danger:hover{background:#fef2f2;border-color:#f87171}
+.btn-sm.primary{border-color:#d8b4fe;color:var(--purple);background:#faf5ff}
+.btn-sm.primary:hover{background:#ede9fe}
+.btn-sm.success{border-color:#bbf7d0;color:#16a34a;background:#f0fdf4}
+.action-btns{display:flex;gap:5px;flex-wrap:wrap}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(45,17,80,.4);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:28px;width:90%;max-width:420px;box-shadow:0 20px 60px rgba(45,17,80,.25)}
+.modal h3{font-size:17px;font-weight:700;margin-bottom:16px;color:#1a1a2e}
+.modal label{display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:5px}
+.modal input,.modal select{
+  width:100%;padding:10px 14px;border:1.5px solid #e8e4ef;border-radius:10px;font-size:13px;
+  font-family:'Inter',sans-serif;margin-bottom:14px;outline:none;background:#fafafa;
+}
+.modal input:focus,.modal select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(107,47,160,0.06);background:#fff}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.modal-btns button{padding:9px 22px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;border:none;transition:all .2s}
+.modal-btns .cancel{background:#f3f0f7;color:#374151}
+.modal-btns .cancel:hover{background:#e8e4ef}
+.modal-btns .confirm{background:var(--purple);color:#fff;box-shadow:0 2px 8px rgba(107,47,160,.2)}
+.modal-btns .confirm:hover{background:var(--purple-dark)}
+
+.pagination{display:flex;align-items:center;gap:8px;justify-content:center;padding:18px}
+.pagination button{padding:7px 16px;border:1px solid #e8e4ef;border-radius:8px;font-size:12px;cursor:pointer;background:#fff;font-family:'Inter',sans-serif;font-weight:500;transition:all .15s}
+.pagination button:hover{border-color:var(--purple);color:var(--purple)}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.pagination span{font-size:12px;color:#6b7280;font-weight:500}
+
+/* Suggestions */
+.sugg-card{background:#fff;border-radius:12px;border:1px solid #e8e4ef;padding:18px 20px;margin-bottom:12px;transition:all .15s}
+.sugg-card:hover{box-shadow:0 2px 8px rgba(45,17,80,0.04)}
+.sugg-card .sugg-meta{font-size:11px;color:#8b7fa3;margin-bottom:8px;font-weight:500}
+.sugg-card .sugg-meta strong{color:#1a1a2e}
+.sugg-card .sugg-msg{font-size:14px;color:#374151;line-height:1.6}
+
+@media(max-width:960px){
+  .sidebar{width:60px;overflow:hidden}
+  .sidebar-brand .brand-text,.sidebar-brand .admin-badge,.nav-item span{display:none}
+  .nav-item{justify-content:center;padding:12px}
+  .nav-item i{width:auto}
+  .main{margin-left:60px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="/">
+        <div class="brand-icon"><img src="/logo.svg" alt="CloudCV"></div>
+        <span class="brand-text">cloudcv.ai</span>
+        <span class="admin-badge">ADMIN</span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="go('users')"><i class="fas fa-users"></i> <span>Users</span></div>
+      <div class="nav-item" onclick="go('pricing')"><i class="fas fa-dollar-sign"></i> <span>Pricing</span></div>
+      <div class="nav-item" onclick="go('suggestions')"><i class="fas fa-lightbulb"></i> <span>Suggestions</span></div>
+      <div class="nav-item" onclick="go('settings')"><i class="fas fa-cog"></i> <span>Settings</span></div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="nav-item" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="main-header">
+      <h1 id="pageTitle">User Management</h1>
+      <span class="header-badge"><i class="fas fa-shield-alt"></i> Admin Panel</span>
+    </div>
+    <div class="content">
+
+      <!-- USERS -->
+      <div class="panel active" id="panel-users">
+        <div class="stats-row" id="adminStats"></div>
+        <div class="table-card">
+          <div class="table-toolbar">
+            <input class="search-input" id="userSearch" placeholder="Search by email or name..." oninput="debounceSearch()" />
+          </div>
+          <table>
+            <thead><tr><th>User</th><th>Credits</th><th>CVs</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+          <div class="pagination" id="usersPagination"></div>
+        </div>
+      </div>
+
+      <!-- PRICING -->
+      <div class="panel" id="panel-pricing">
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:24px;flex-wrap:wrap">
+          <div style="flex:1">
+            <h3 style="font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:4px">AI Model Pricing</h3>
+            <p style="font-size:12px;color:#6b7280">Rates per 1M tokens (USD). Credits charged = actual cost × profit multiplier × 10</p>
+          </div>
+          <button onclick="fetchLatestRates()" style="padding:10px 18px;background:#6B2FA0;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i class="fas fa-sync-alt"></i> Fetch Latest Rates</button>
+          <button onclick="savePricing()" style="padding:10px 18px;background:#22c55e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><i class="fas fa-save"></i> Save Changes</button>
+        </div>
+
+        <div style="background:#fff;border-radius:14px;border:1px solid #e8e4ef;padding:24px;margin-bottom:20px">
+          <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px">Profit Multiplier (×)</label>
+          <p style="font-size:11px;color:#8b7fa3;margin-bottom:10px">How many times your actual API cost is charged to the user. E.g., 5× means $0.10 cost → user pays $0.50 (5 credits)</p>
+          <input type="number" id="pricingMultiplier" step="0.5" min="1" max="100" style="width:120px;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;font-weight:700;color:#6B2FA0" />
+          <span style="margin-left:8px;font-size:13px;color:#6b7280">× actual cost</span>
+        </div>
+
+        <div style="background:#fff;border-radius:14px;border:1px solid #e8e4ef;padding:24px">
+          <h4 style="font-size:14px;font-weight:600;color:#374151;margin-bottom:16px">Provider Rates ($ per 1M tokens)</h4>
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="border-bottom:2px solid #e8e4ef">
+              <th style="text-align:left;padding:10px;font-size:12px;color:#6b7280;font-weight:600">Model</th>
+              <th style="text-align:center;padding:10px;font-size:12px;color:#6b7280;font-weight:600">Input ($/1M)</th>
+              <th style="text-align:center;padding:10px;font-size:12px;color:#6b7280;font-weight:600">Output ($/1M)</th>
+              <th style="text-align:center;padding:10px;font-size:12px;color:#6b7280;font-weight:600">Last Updated</th>
+            </tr></thead>
+            <tbody id="pricingTable"></tbody>
+          </table>
+        </div>
+
+        <div id="pricingStatus" style="margin-top:16px;padding:12px 16px;border-radius:8px;font-size:13px;display:none"></div>
+        <div id="fetchResult" style="margin-top:16px;padding:16px;background:#f8f6fb;border-radius:10px;font-size:13px;display:none"></div>
+      </div>
+
+      <!-- SUGGESTIONS -->
+      <div class="panel" id="panel-suggestions">
+        <div id="suggList"></div>
+        <div class="pagination" id="suggPagination"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="panel" id="panel-settings">
+        <div style="max-width:480px">
+          <h3 style="font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:4px">Change Admin Password</h3>
+          <p style="font-size:12px;color:#6b7280;margin-bottom:20px">Update the password for your admin account</p>
+          <div style="background:#fff;border-radius:14px;border:1px solid #e8e4ef;padding:24px">
+            <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">Current Password</label>
+            <input type="password" id="settCurrentPass" style="width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;margin-bottom:16px" />
+            <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">New Password</label>
+            <input type="password" id="settNewPass" style="width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;margin-bottom:16px" />
+            <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">Confirm New Password</label>
+            <input type="password" id="settConfirmPass" style="width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;margin-bottom:20px" />
+            <button onclick="changeAdminPassword()" style="padding:10px 24px;background:#6B2FA0;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer"><i class="fas fa-key"></i> Update Password</button>
+            <div id="settPassStatus" style="margin-top:14px;font-size:13px;display:none"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Balance Modal -->
+<div class="modal-overlay" id="balanceModal">
+  <div class="modal">
+    <h3>Adjust Credits</h3>
+    <p style="font-size:13px;color:#6b7280;margin-bottom:16px">User: <strong id="balUserLabel" style="color:#1a1a2e"></strong></p>
+    <label>Operation</label>
+    <select id="balOp">
+      <option value="topup">Top Up (add)</option>
+      <option value="decrease">Decrease (subtract)</option>
+      <option value="set">Set To (exact amount)</option>
+    </select>
+    <label>Amount</label>
+    <input type="number" id="balAmount" min="0" value="50" />
+    <div class="modal-btns">
+      <button class="cancel" onclick="closeModal('balanceModal')">Cancel</button>
+      <button class="confirm" onclick="submitBalance()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem('cv_auth_token');
+const user = JSON.parse(localStorage.getItem('cv_auth_user') || 'null');
+if (!token || !user || !user.is_admin) { window.location.href = '/dashboard/'; }
+
+const API = '/api';
+const H = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+let currentPage = 1, searchTerm = '', searchTimer = null;
+let balanceUserId = null;
+
+function go(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => { if (n.getAttribute('onclick') === "go('" + tab + "')") n.classList.add('active'); });
+  const titles = { users: 'User Management', pricing: 'AI Pricing & Rates', suggestions: 'Feedback & Suggestions', settings: 'Admin Settings' };
+  document.getElementById('pageTitle').textContent = titles[tab] || tab;
+  if (tab === 'suggestions') loadSuggestions();
+  if (tab === 'pricing') loadPricing();
+}
+
+function doLogout() { localStorage.removeItem('cv_auth_token'); localStorage.removeItem('cv_auth_user'); window.location.href = '/login'; }
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { searchTerm = document.getElementById('userSearch').value; currentPage = 1; loadUsers(); }, 300);
+}
+
+async function loadUsers() {
+  try {
+    const url = API + '/admin.php?action=users&page=' + currentPage + (searchTerm ? '&search=' + encodeURIComponent(searchTerm) : '');
+    const r = await fetch(url, { headers: H });
+    const d = await r.json();
+    if (d.error) { alert(d.error); return; }
+
+    const s = d.stats || {};
+    document.getElementById('adminStats').innerHTML = `
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-file-alt"></i></div><div class="stat-value">${s.cvs_today || 0}</div><div class="stat-label">CVs Today</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-folder"></i></div><div class="stat-value">${s.total_cvs || 0}</div><div class="stat-label">Total CVs</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value">${s.total_users || 0}</div><div class="stat-label">Total Users</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-check"></i></div><div class="stat-value">${s.active_users || 0}</div><div class="stat-label">Active Users</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-coins"></i></div><div class="stat-value">${s.total_credits || 0}</div><div class="stat-label">Total Credits</div></div>
+    `;
+
+    const body = document.getElementById('usersBody');
+    if (!d.users || !d.users.length) {
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:48px;color:#9ca3af;font-size:14px">No users found</td></tr>';
+    } else {
+      body.innerHTML = d.users.map(u => {
+        const date = new Date(u.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const statusBadge = u.is_active ? '<span class="badge active"><i class="fas fa-check-circle"></i> Active</span>' : '<span class="badge inactive"><i class="fas fa-ban"></i> Inactive</span>';
+        const adminBadge = u.is_admin ? ' <span class="badge admin"><i class="fas fa-crown"></i> Admin</span>' : '';
+        return `<tr>
+          <td><div class="user-email">${esc(u.email)}</div><div class="user-name">${esc(u.full_name || '-')}</div></td>
+          <td><span class="credits-val">${u.credits}</span></td>
+          <td>${u.cv_count}</td>
+          <td>${statusBadge}${adminBadge}</td>
+          <td style="font-size:12px;color:#8b7fa3">${date}</td>
+          <td><div class="action-btns">
+            <button class="btn-sm primary" onclick="openBalance(${u.id},'${esc(u.email)}')" title="Adjust credits"><i class="fas fa-coins"></i></button>
+            <button class="btn-sm ${u.is_active ? 'danger' : 'success'}" onclick="toggleActive(${u.id})" title="${u.is_active ? 'Deactivate' : 'Activate'}"><i class="fas fa-${u.is_active ? 'ban' : 'check'}"></i></button>
+            <button class="btn-sm" onclick="loginAs(${u.id},'${esc(u.email)}','${esc(u.full_name || '')}')" title="Login as user"><i class="fas fa-sign-in-alt"></i></button>
+            <button class="btn-sm" onclick="resetUser(${u.id},'${esc(u.email)}')" title="Reset user (delete CVs, reset first CV)" style="color:#f59e0b"><i class="fas fa-undo"></i></button>
+            ${u.is_admin ? '' : `<button class="btn-sm danger" onclick="deleteUser(${u.id},'${esc(u.email)}')" title="Delete user"><i class="fas fa-trash"></i></button>`}
+          </div></td>
+        </tr>`;
+      }).join('');
+    }
+
+    const pag = document.getElementById('usersPagination');
+    pag.innerHTML = `
+      <button ${currentPage <= 1 ? 'disabled' : ''} onclick="currentPage--;loadUsers()"><i class="fas fa-chevron-left"></i> Prev</button>
+      <span>Page ${d.page} of ${d.pages}</span>
+      <button ${currentPage >= d.pages ? 'disabled' : ''} onclick="currentPage++;loadUsers()">Next <i class="fas fa-chevron-right"></i></button>
+    `;
+  } catch (e) { console.error(e); }
+}
+
+function openBalance(uid, email) {
+  balanceUserId = uid;
+  document.getElementById('balUserLabel').textContent = email;
+  document.getElementById('balAmount').value = 50;
+  document.getElementById('balanceModal').classList.add('show');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+async function submitBalance() {
+  const op = document.getElementById('balOp').value;
+  const amount = parseInt(document.getElementById('balAmount').value) || 0;
+  if (amount < 0) { alert('Amount must be positive'); return; }
+  try {
+    const r = await fetch(API + '/admin.php?action=balance', {
+      method: 'POST', headers: H,
+      body: JSON.stringify({ user_id: balanceUserId, operation: op, amount })
+    });
+    const d = await r.json();
+    if (d.success) { closeModal('balanceModal'); loadUsers(); }
+    else alert(d.error || 'Failed');
+  } catch (e) { alert('Network error'); }
+}
+
+async function toggleActive(uid) {
+  if (!confirm('Toggle this user\'s active status?')) return;
+  try {
+    const r = await fetch(API + '/admin.php?action=toggle-active', {
+      method: 'POST', headers: H, body: JSON.stringify({ user_id: uid })
+    });
+    const d = await r.json();
+    if (d.success) loadUsers(); else alert(d.error || 'Failed');
+  } catch (e) { alert('Network error'); }
+}
+
+async function loginAs(uid, email, name) {
+  if (!confirm('Login as ' + email + '? This will open their dashboard in a new tab.')) return;
+  try {
+    const r = await fetch(API + '/admin.php?action=login-as', {
+      method: 'POST', headers: H, body: JSON.stringify({ user_id: uid })
+    });
+    const d = await r.json();
+    if (d.success) {
+      localStorage.setItem('cv_impersonate_token', d.token);
+      localStorage.setItem('cv_impersonate_user', JSON.stringify(d.user));
+      window.open('/dashboard/?impersonate=1', '_blank');
+    } else alert(d.error || 'Failed');
+  } catch (e) { alert('Network error'); }
+}
+
+async function resetUser(uid, email) {
+  if (!confirm('Reset ' + email + '?\n\nThis will:\n- Set first_cv_used = 0 (free first CV again)\n- Delete all CVs\n- Delete all cover letters\n- Clear usage history\n- Keep credits and account intact')) return;
+  try {
+    const r = await fetch(API + '/admin.php?action=reset-user', {
+      method: 'POST', headers: H, body: JSON.stringify({ user_id: uid })
+    });
+    const d = await r.json();
+    if (d.success) { alert(email + ' has been reset.'); loadUsers(); }
+    else alert(d.error || 'Reset failed');
+  } catch (e) { alert('Network error'); }
+}
+
+async function deleteUser(uid, email) {
+  if (!confirm('DELETE user ' + email + '?\n\nThis permanently deletes:\n- User account\n- All CVs\n- All photos\n- Usage history\n- Payments\n- Suggestions\n\nThis cannot be undone!')) return;
+  if (!confirm('Are you absolutely sure you want to delete ' + email + '?')) return;
+  try {
+    const r = await fetch(API + '/admin.php?action=delete-user', {
+      method: 'POST', headers: H, body: JSON.stringify({ user_id: uid })
+    });
+    const d = await r.json();
+    if (d.success) { alert('User ' + d.deleted_email + ' deleted.'); loadUsers(); }
+    else alert(d.error || 'Delete failed');
+  } catch (e) { alert('Network error'); }
+}
+
+async function loadSuggestions(page) {
+  page = page || 1;
+  try {
+    const r = await fetch(API + '/admin.php?action=suggestions&page=' + page, { headers: H });
+    const d = await r.json();
+    const list = document.getElementById('suggList');
+    if (!d.suggestions || !d.suggestions.length) {
+      list.innerHTML = '<div style="text-align:center;padding:60px;color:#9ca3af;font-size:14px"><i class="fas fa-lightbulb" style="font-size:28px;display:block;margin-bottom:12px;opacity:.4"></i>No suggestions yet</div>';
+      return;
+    }
+    list.innerHTML = d.suggestions.map(s => {
+      const date = new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return `<div class="sugg-card">
+        <div class="sugg-meta"><strong>${esc(s.full_name || s.user_email)}</strong> &middot; ${esc(s.user_email)} &middot; ${date}</div>
+        <div class="sugg-msg">${esc(s.message)}</div>
+      </div>`;
+    }).join('');
+  } catch (e) { console.error(e); }
+}
+
+// --- PRICING ---
+const modelNames = { crog: 'Crog (= Claude)', claude: 'Claude', chatgpt: 'ChatGPT (GPT-4o)', gemini: 'Gemini 1.5 Pro', deepseek: 'DeepSeek V3' };
+const modelOrder = ['crog', 'claude', 'chatgpt', 'gemini', 'deepseek'];
+
+async function loadPricing() {
+  try {
+    const r = await fetch(API + '/admin.php?action=pricing', { headers: H });
+    const d = await r.json();
+    if (d.error) { alert(d.error); return; }
+    const s = d.settings;
+
+    document.getElementById('pricingMultiplier').value = s.profit_multiplier?.value || '5';
+
+    const tbody = document.getElementById('pricingTable');
+    tbody.innerHTML = modelOrder.map(m => {
+      const inKey = 'rate_' + m + '_input';
+      const outKey = 'rate_' + m + '_output';
+      const inVal = s[inKey]?.value || '0';
+      const outVal = s[outKey]?.value || '0';
+      const updated = s[inKey]?.updated_at ? new Date(s[inKey].updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-';
+      return `<tr style="border-bottom:1px solid #f3f4f6">
+        <td style="padding:12px 10px;font-size:13px;font-weight:600;color:#1a1a2e">${modelNames[m]}</td>
+        <td style="text-align:center;padding:12px 10px"><input type="number" step="0.01" min="0" value="${inVal}" data-key="${inKey}" class="rate-input" style="width:90px;padding:8px;border:1px solid #d1d5db;border-radius:6px;text-align:center;font-size:13px" /></td>
+        <td style="text-align:center;padding:12px 10px"><input type="number" step="0.01" min="0" value="${outVal}" data-key="${outKey}" class="rate-input" style="width:90px;padding:8px;border:1px solid #d1d5db;border-radius:6px;text-align:center;font-size:13px" /></td>
+        <td style="text-align:center;padding:12px 10px;font-size:11px;color:#8b7fa3">${updated}</td>
+      </tr>`;
+    }).join('');
+  } catch (e) { console.error(e); }
+}
+
+async function savePricing() {
+  const settings = {};
+  settings.profit_multiplier = parseFloat(document.getElementById('pricingMultiplier').value) || 5;
+  document.querySelectorAll('.rate-input').forEach(inp => {
+    settings[inp.dataset.key] = parseFloat(inp.value) || 0;
+  });
+  try {
+    const r = await fetch(API + '/admin.php?action=pricing', { method: 'POST', headers: H, body: JSON.stringify({ settings }) });
+    const d = await r.json();
+    const el = document.getElementById('pricingStatus');
+    if (d.success) {
+      el.style.display = 'block'; el.style.background = '#f0fdf4'; el.style.color = '#166534';
+      el.innerHTML = '<i class="fas fa-check-circle"></i> Pricing saved! ' + d.updated + ' settings updated.';
+    } else {
+      el.style.display = 'block'; el.style.background = '#fef2f2'; el.style.color = '#dc2626';
+      el.innerHTML = '<i class="fas fa-times-circle"></i> ' + (d.error || 'Save failed');
+    }
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+  } catch (e) { alert('Network error'); }
+}
+
+async function fetchLatestRates() {
+  const el = document.getElementById('fetchResult');
+  el.style.display = 'block';
+  el.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching latest rates from providers...';
+  try {
+    const r = await fetch(API + '/admin.php?action=fetch-rates', { method: 'POST', headers: H });
+    const d = await r.json();
+    let html = '<p style="font-weight:600;margin-bottom:10px">' + (d.message || 'Done') + '</p>';
+    if (d.auto_updated && Object.keys(d.auto_updated).length) {
+      html += '<p style="color:#166534;margin-bottom:8px"><i class="fas fa-check"></i> Auto-updated: ' + Object.entries(d.auto_updated).map(([k,v]) => k.replace('rate_','') + ' = $' + v).join(', ') + '</p>';
+    }
+    if (d.known_rates) {
+      html += '<p style="font-weight:600;margin-top:12px;margin-bottom:8px">Reference rates (latest known):</p>';
+      html += '<table style="width:100%;font-size:12px;border-collapse:collapse">';
+      for (const [model, info] of Object.entries(d.known_rates)) {
+        html += `<tr style="border-bottom:1px solid #e8e4ef"><td style="padding:6px">${model}</td><td style="padding:6px">$${info.input}/1M in</td><td style="padding:6px">$${info.output}/1M out</td><td style="padding:6px;color:#8b7fa3;font-size:11px">${info.source}</td></tr>`;
+      }
+      html += '</table>';
+      html += '<p style="margin-top:10px;font-size:11px;color:#6b7280">Update the values above and click Save if they differ from your current settings.</p>';
+    }
+    if (d.errors && d.errors.length) {
+      html += '<p style="color:#dc2626;margin-top:8px"><i class="fas fa-exclamation-triangle"></i> ' + d.errors.join(', ') + '</p>';
+    }
+    el.innerHTML = html;
+    // Reload the table to show any auto-updated values
+    loadPricing();
+  } catch (e) { el.innerHTML = '<span style="color:#dc2626">Network error fetching rates</span>'; }
+}
+
+async function changeAdminPassword() {
+  const cur = document.getElementById('settCurrentPass').value;
+  const np = document.getElementById('settNewPass').value;
+  const cp = document.getElementById('settConfirmPass').value;
+  const el = document.getElementById('settPassStatus');
+  if (!cur || !np || !cp) { el.style.display='block'; el.style.background='#fef2f2'; el.style.color='#dc2626'; el.textContent='All fields are required'; return; }
+  if (np.length < 6) { el.style.display='block'; el.style.background='#fef2f2'; el.style.color='#dc2626'; el.textContent='New password must be at least 6 characters'; return; }
+  if (np !== cp) { el.style.display='block'; el.style.background='#fef2f2'; el.style.color='#dc2626'; el.textContent='New passwords do not match'; return; }
+  try {
+    const r = await fetch(API + '/admin.php?action=change-password', {
+      method: 'POST', headers: H, body: JSON.stringify({ current_password: cur, new_password: np })
+    });
+    const d = await r.json();
+    if (d.success) {
+      el.style.display='block'; el.style.background='#f0fdf4'; el.style.color='#166534';
+      el.innerHTML='<i class="fas fa-check-circle"></i> Password updated successfully';
+      document.getElementById('settCurrentPass').value = '';
+      document.getElementById('settNewPass').value = '';
+      document.getElementById('settConfirmPass').value = '';
+    } else {
+      el.style.display='block'; el.style.background='#fef2f2'; el.style.color='#dc2626';
+      el.textContent = d.error || 'Failed to update password';
+    }
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  } catch (e) { el.style.display='block'; el.style.background='#fef2f2'; el.style.color='#dc2626'; el.textContent='Network error'; }
+}
+
+loadUsers();
+</script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>cloudcv.ai - Build a Resume That Gets You Hired</title>
+<meta name="description" content="Turn simple prompts into polished, professional resume content in seconds. AI-powered resume builder trusted by 50,000+ professionals.">
+<meta name="author" content="cloudcv.ai">
+<meta name="keywords" content="AI resume builder, CV generator, resume maker, professional resume, AI CV, job application, ATS resume, career tools">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6B2FA0">
+<meta property="og:title" content="cloudcv.ai - Build a Resume That Gets You Hired">
+<meta property="og:description" content="Turn simple prompts into polished, professional resume content in seconds. No writing skills required.">
+<meta property="og:site_name" content="cloudcv.ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cloudcv.ai">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="cloudcv.ai - AI Resume Builder">
+<meta name="twitter:description" content="Turn simple prompts into polished, professional resume content in seconds.">
+<link rel="canonical" href="https://cloudcv.ai">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B2FA0'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='900' font-size='20' fill='white'%3EC%3C/text%3E%3Ccircle cx='24' cy='8' r='3' fill='%23FF3B3B'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B2FA0'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='900' font-size='20' fill='white'%3EC%3C/text%3E%3Ccircle cx='24' cy='8' r='3' fill='%23FF3B3B'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="cloudcv.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" as="style">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#6B2FA0;--purple-dark:#4A1D6E;--purple-deeper:#2D1150;--purple-light:#F3E8FF;--purple-100:#EDE0F7;
+  --red:#FF3B3B;--red-dark:#D92626;--red-light:#FFF0F0;
+  --coral:#FF6B6B;
+  --dark:#1a1a2e;--white:#fff;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;--gray-950:#030712;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--gray-900);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* ---- Header ---- */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(107,47,160,.06);transition:all .3s}
+.header.scrolled{box-shadow:0 4px 20px rgba(107,47,160,.08)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--purple);text-decoration:none}
+.logo img{height:32px;width:auto}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-size:14px;font-weight:500;color:var(--gray-600);transition:color .2s}
+.nav a.btn-primary{color:#fff}.nav a.btn-primary:hover{color:#fff}
+.nav a:hover{color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 26px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:all .25s;border:none;white-space:nowrap;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--red) 0%,var(--coral) 100%);color:#fff;box-shadow:0 4px 15px rgba(255,59,59,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,59,59,.35)}
+.btn-purple{background:linear-gradient(135deg,var(--purple) 0%,#9B59B6 100%);color:#fff;box-shadow:0 4px 15px rgba(107,47,160,.25)}
+.btn-purple:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(107,47,160,.35)}
+.btn-outline{background:transparent;color:var(--purple);border:2px solid var(--purple-100)}
+.btn-outline:hover{border-color:var(--purple);background:var(--purple-light)}
+.btn-white{background:#fff;color:var(--purple);box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.15)}
+.btn-lg{padding:16px 36px;font-size:16px}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--gray-700)}
+
+/* ---- Hero ---- */
+.hero{padding:130px 0 100px;background:linear-gradient(170deg,#fff 0%,var(--purple-light) 50%,#F0E0FF 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(107,47,160,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,59,.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(107,47,160,.08);color:var(--purple);border-radius:100px;font-size:13px;font-weight:600;margin-bottom:24px;border:1px solid rgba(107,47,160,.12)}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:54px;font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:22px;color:var(--dark)}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--purple),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--gray-600);margin-bottom:36px;max-width:460px;line-height:1.75}
+.hero-cta{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:48px}
+.hero-stat{position:relative}
+.hero-stat::after{content:'';position:absolute;right:-24px;top:4px;width:1px;height:36px;background:var(--gray-200)}
+.hero-stat:last-child::after{display:none}
+.hero-stat-num{font-size:32px;font-weight:900;color:var(--purple)}
+.hero-stat-label{font-size:12px;color:var(--gray-500);margin-top:2px;text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+
+/* CV Preview Card */
+.hero-visual{position:relative;perspective:1000px}
+.cv-card{width:100%;background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(107,47,160,.15),0 0 0 1px rgba(107,47,160,.05);overflow:hidden;transform:rotateY(-3deg) rotateX(2deg);transition:transform .5s}
+.cv-card:hover{transform:rotateY(0) rotateX(0)}
+.cv-card-inner{display:flex;min-height:420px}
+.cv-sidebar{width:35%;background:linear-gradient(180deg,var(--purple-deeper) 0%,var(--purple-dark) 100%);padding:24px 16px;color:#fff}
+.cv-sidebar .cv-photo{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.15);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid rgba(255,255,255,.3);overflow:hidden}
+.cv-sidebar .cv-photo img{width:100%;height:100%;object-fit:cover}
+.cv-sidebar .cv-name{text-align:center;font-weight:700;font-size:13px;margin-bottom:3px}
+.cv-sidebar .cv-title-text{text-align:center;font-size:10px;opacity:.7;margin-bottom:18px}
+.cv-sidebar .cv-section-title{font-size:8px;text-transform:uppercase;letter-spacing:.12em;opacity:.4;margin-bottom:8px;margin-top:14px;font-weight:600}
+.cv-sidebar .cv-line{height:2px;border-radius:2px;margin-bottom:5px}
+.cv-sidebar .cv-tag{display:inline-block;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.1);font-size:7px;margin:1.5px;opacity:.8}
+.cv-main{flex:1;padding:22px 18px;background:#fff}
+.cv-main .cv-section-head{font-size:9px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--purple-light)}
+.cv-main .cv-block{margin-bottom:14px}
+.cv-main .cv-block-title{font-size:9px;font-weight:700;color:var(--dark)}
+.cv-main .cv-block-sub{font-size:7px;color:var(--gray-400);margin-bottom:3px}
+.cv-main .cv-line-text{height:2px;border-radius:1px;background:var(--gray-100);margin-bottom:3px}
+.cv-main .cv-bullet{font-size:6.5px;color:var(--gray-400);line-height:1.5;margin-bottom:2px;padding-left:8px;position:relative}
+.cv-main .cv-bullet::before{content:'';position:absolute;left:0;top:4px;width:3px;height:3px;border-radius:50%;background:var(--purple-100)}
+.cv-float-badge{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--red),var(--coral));color:#fff;padding:8px 20px;border-radius:50px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(255,59,59,.3);white-space:nowrap;z-index:2}
+
+/* ---- Logos / Trust ---- */
+.trust{padding:48px 0;background:#fff;border-bottom:1px solid var(--gray-100)}
+.trust-top{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.trust-stars{display:flex;gap:2px;color:#facc15;font-size:20px}
+.trust-rating{font-size:15px;font-weight:700;color:var(--dark)}
+.trust-count{font-size:13px;color:var(--gray-400);font-weight:500}
+.trust-label{text-align:center;font-size:13px;font-weight:500;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:24px}
+.trust-logos{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;opacity:.5;filter:grayscale(1)}
+.trust-logos span{font-size:20px;font-weight:800;letter-spacing:-.01em}
+
+/* ---- Stats Bar ---- */
+.stats-bar{padding:64px 0;background:linear-gradient(135deg,var(--purple) 0%,var(--purple-dark) 100%);color:#fff;position:relative;overflow:hidden}
+.stats-bar::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;z-index:1;text-align:center}
+.stat-item .stat-num{font-size:48px;font-weight:900;line-height:1;margin-bottom:4px}
+.stat-item .stat-label{font-size:14px;opacity:.7;font-weight:500}
+
+/* ---- Before / After ---- */
+.before-after{padding:100px 0;background:var(--gray-50);position:relative}
+.ba-grid{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;align-items:center;max-width:900px;margin:0 auto}
+.ba-card{padding:32px;border-radius:20px;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.06)}
+.ba-card.before{border:2px solid var(--gray-200)}
+.ba-card.after{border:2px solid var(--purple);box-shadow:0 8px 40px rgba(107,47,160,.12)}
+.ba-label{display:inline-flex;padding:4px 14px;border-radius:50px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+.ba-card.before .ba-label{background:var(--gray-100);color:var(--gray-500)}
+.ba-card.after .ba-label{background:var(--purple-light);color:var(--purple)}
+.ba-card h4{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--dark)}
+.ba-text{font-size:13px;color:var(--gray-500);line-height:1.7}
+.ba-text.good{color:var(--gray-700)}
+.ba-text strong{color:var(--purple)}
+.ba-arrow{display:flex;align-items:center;justify-content:center}
+.ba-arrow-icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 24px rgba(107,47,160,.25)}
+
+/* ---- Features ---- */
+.features{padding:100px 0;background:#fff}
+.section-label{display:inline-block;font-size:12px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;padding:4px 14px;background:var(--purple-light);border-radius:50px}
+.section-title{font-size:40px;font-weight:900;color:var(--dark);margin-bottom:16px;letter-spacing:-.02em;line-height:1.15}
+.section-title .gradient{background:linear-gradient(135deg,var(--purple),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-desc{font-size:17px;color:var(--gray-500);max-width:540px;line-height:1.75}
+.section-header{text-align:center;margin-bottom:64px}
+.section-header .section-desc{margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.feature-card{padding:36px;border-radius:20px;border:1px solid var(--gray-100);transition:all .4s;background:#fff;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--red));transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-card:hover{border-color:transparent;box-shadow:0 12px 40px rgba(107,47,160,.1);transform:translateY(-4px)}
+.feature-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--purple-light),#F3E8FF);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--purple);font-size:24px;transition:transform .4s,background .4s}
+.feature-card:hover .feature-icon{transform:scale(1.1) rotate(-5deg);background:linear-gradient(135deg,var(--purple),#9B59B6);color:#fff}
+.feature-card h3{font-size:18px;font-weight:700;margin-bottom:10px;color:var(--dark)}
+.feature-card p{font-size:14px;color:var(--gray-500);line-height:1.7}
+
+/* ---- How It Works ---- */
+.how{padding:100px 0;background:linear-gradient(180deg,var(--gray-50),#fff)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.step{text-align:center;position:relative;padding:40px 24px}
+.step-num{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#9B59B6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin:0 auto 24px;box-shadow:0 8px 24px rgba(107,47,160,.2);position:relative;z-index:1}
+.step h3{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--dark)}
+.step p{font-size:14px;color:var(--gray-500);line-height:1.7;max-width:280px;margin:0 auto}
+.step-connector{position:absolute;top:55px;left:calc(50% + 40px);width:calc(100% - 80px);height:2px;background:linear-gradient(90deg,var(--purple-light),var(--purple),var(--purple-light));z-index:0}
+.step:last-child .step-connector{display:none}
+
+/* ---- Testimonials ---- */
+.testimonials{padding:100px 0;background:#fff}
+.testimonials-track{overflow:hidden;position:relative}
+.testimonials-slider{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.testimonials-slide{min-width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.testimonial{padding:32px;border-radius:20px;background:#fff;border:1px solid var(--gray-100);transition:all .3s;position:relative}
+.testimonial:hover{box-shadow:0 12px 40px rgba(107,47,160,.08);transform:translateY(-4px)}
+.testimonial-stars{display:flex;gap:3px;color:#facc15;margin-bottom:16px;font-size:16px}
+.testimonial p{font-size:15px;color:var(--gray-600);line-height:1.75;margin-bottom:20px}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff}
+.testimonial-name{font-weight:700;font-size:14px;color:var(--dark)}
+.testimonial-role{font-size:12px;color:var(--gray-400);margin-top:2px}
+.testimonial-dots{display:flex;gap:8px;justify-content:center;margin-top:32px}
+.testimonial-dot{width:10px;height:10px;border-radius:50%;background:var(--gray-200);cursor:pointer;transition:all .3s;border:none;padding:0}
+.testimonial-dot.active{background:var(--purple);transform:scale(1.2)}
+
+/* ---- Comparison Table ---- */
+.compare{padding:100px 0;background:var(--gray-50)}
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:20px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.06);background:#fff}
+.compare-table th,.compare-table td{padding:16px 24px;text-align:center;font-size:14px;border-bottom:1px solid var(--gray-100)}
+.compare-table thead th{background:linear-gradient(135deg,var(--purple-deeper),var(--purple-dark));color:#fff;font-weight:700;font-size:15px;padding:20px 24px}
+.compare-table thead th:first-child{text-align:left;background:var(--gray-800)}
+.compare-table thead th.highlight{background:linear-gradient(135deg,var(--red),var(--coral));position:relative}
+.compare-table tbody td:first-child{text-align:left;font-weight:600;color:var(--dark)}
+.compare-table tbody tr:last-child td{border-bottom:none}
+.compare-table tbody tr:hover{background:var(--purple-light)}
+.compare-table .check{color:var(--purple);font-size:20px;font-weight:700}
+.compare-table .cross{color:var(--gray-300);font-size:20px}
+.compare-table .highlight-col{background:rgba(107,47,160,.03)}
+
+/* ---- Pricing ---- */
+.pricing{padding:100px 0;background:var(--gray-50)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.price-card{padding:40px;border-radius:24px;border:1px solid var(--gray-200);background:#fff;position:relative;transition:all .4s}
+.price-card.popular{border-color:var(--purple);background:linear-gradient(180deg,#fff 0%,var(--purple-light) 100%);box-shadow:0 12px 40px rgba(107,47,160,.12);transform:scale(1.05);z-index:1}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--red),var(--coral));color:#fff;padding:6px 20px;border-radius:50px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(255,59,59,.2)}
+.price-card h3{font-size:22px;font-weight:800;margin-bottom:8px;color:var(--dark)}
+.price-card .price{font-size:48px;font-weight:900;color:var(--dark);line-height:1}
+.price-card .price span{font-size:16px;font-weight:500;color:var(--gray-400)}
+.price-card .price-desc{font-size:14px;color:var(--gray-400);margin:8px 0 28px}
+.price-features{list-style:none;margin-bottom:28px}
+.price-features li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gray-600);padding:8px 0}
+.price-features li svg{flex-shrink:0;color:var(--purple)}
+.price-card .btn{width:100%}
+
+/* ---- FAQ ---- */
+.faq{padding:100px 0;background:#fff}
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border:1px solid var(--gray-100);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:all .3s}
+.faq-item:hover{border-color:var(--purple-100)}
+.faq-item.open{border-color:var(--purple-100);box-shadow:0 4px 16px rgba(107,47,160,.06)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:16px;font-weight:600;color:var(--dark);gap:16px;padding:20px 24px}
+.faq-q svg{flex-shrink:0;transition:transform .3s;color:var(--purple)}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:14px;color:var(--gray-500);line-height:1.7;padding:0 24px}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 20px}
+
+/* ---- CTA ---- */
+.cta{padding:100px 0;background:linear-gradient(135deg,var(--purple-deeper) 0%,var(--purple) 50%,var(--purple-dark) 100%);text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,59,.15) 0%,transparent 60%);pointer-events:none}
+.cta::after{content:'';position:absolute;bottom:-30%;left:-10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(155,89,182,.2) 0%,transparent 60%);pointer-events:none}
+.cta h2{font-size:42px;font-weight:900;color:#fff;margin-bottom:16px;position:relative;z-index:1}
+.cta p{font-size:18px;color:rgba(255,255,255,.7);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.cta .btn{position:relative;z-index:1}
+
+/* ---- Footer ---- */
+.footer{padding:48px 0;background:var(--gray-950);color:var(--gray-400)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.footer-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff}
+.footer-logo img{height:24px;width:auto}
+.footer-text{font-size:13px}
+.footer-links{display:flex;gap:24px;font-size:13px}
+.footer-links a:hover{color:var(--purple-light)}
+
+/* ---- Animations ---- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+
+/* Performance: defer rendering of off-screen sections */
+.compare,.pricing,.faq,.cta,.footer{content-visibility:auto;contain-intrinsic-size:0 600px}
+.anim{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.anim.visible{opacity:1;transform:translateY(0)}
+.anim-d1{transition-delay:.1s}.anim-d2{transition-delay:.2s}.anim-d3{transition-delay:.3s}.anim-d4{transition-delay:.4s}
+
+/* ---- Responsive ---- */
+@media(max-width:1024px){
+.hero h1{font-size:42px}
+.features-grid,.steps,.pricing-grid{grid-template-columns:repeat(2,1fr)}
+.testimonials-slide{grid-template-columns:repeat(2,1fr)}
+.stats-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+.ba-grid{grid-template-columns:1fr;gap:20px}
+.ba-arrow{transform:rotate(90deg)}
+.step-connector{display:none}
+}
+@media(max-width:768px){
+.nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;border-bottom:1px solid var(--gray-100);gap:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.nav.open{display:flex;animation:fadeUp .3s ease}
+.mobile-toggle{display:block}
+.hero-grid{grid-template-columns:1fr;gap:40px}
+.hero h1{font-size:34px}
+.hero-visual{order:-1;max-width:320px;margin:0 auto}
+.hero-stats{gap:24px}
+.hero-stat::after{display:none}
+.features-grid,.steps,.pricing-grid,.stats-grid{grid-template-columns:1fr}
+.testimonials-slide{grid-template-columns:1fr}
+.price-card.popular{transform:none}
+.section-title{font-size:30px}
+.cta h2{font-size:30px}
+.footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"cloudcv.ai","description":"AI-powered resume builder. Turn simple prompts into polished, professional resume content in seconds.","url":"https://cloudcv.ai","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"2000"}}
+</script>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header" id="header">
+<div class="container header-inner">
+  <a href="/" class="logo"><img src="/logo.svg" alt="CloudCV">cloudcv.ai</a>
+  <button class="mobile-toggle" onclick="document.querySelector('.nav').classList.toggle('open')" aria-label="Menu">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <nav class="nav">
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="/login" class="btn btn-outline">Log In</a>
+    <a href="/signup" class="btn btn-primary">Start for Free</a>
+  </nav>
+</div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+<div class="container hero-grid">
+  <div>
+    <div class="hero-badge"><span class="dot"></span> AI-Powered Resume Builder</div>
+    <h1>Build a Resume That <span class="gradient">Gets You Hired</span></h1>
+    <p>Turn simple prompts into polished, professional resume content in seconds. No writing skills required.</p>
+    <div class="hero-cta">
+      <a href="/builder" class="btn btn-primary btn-lg">Start Building Free &rarr;</a>
+      <a href="#how" class="btn btn-outline btn-lg">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" data-count="50000">0</div><div class="hero-stat-label">Resumes Built</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="120">0</div><div class="hero-stat-label">Countries</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="60" data-suffix="s">0</div><div class="hero-stat-label">Avg. Build Time</div></div>
+    </div>
+  </div>
+  <div class="hero-visual" style="animation:float 6s ease-in-out infinite">
+    <div class="cv-card">
+      <div class="cv-card-inner">
+        <div class="cv-sidebar">
+          <div class="cv-photo"><svg width="28" height="28" fill="rgba(255,255,255,.5)" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+          <div class="cv-name">Sarah Anderson</div>
+          <div class="cv-title-text">Senior Product Manager</div>
+          <div class="cv-section-title">Contact</div>
+          <div class="cv-line" style="width:85%;background:rgba(255,255,255,.2)"></div>
+          <div class="cv-line" style="width:70%;background:rgba(255,255,255,.15)"></div>
+          <div class="cv-line" style="width:92%;background:rgba(255,255,255,.15)"></div>
+          <div class="cv-section-title">Languages</div>
+          <div class="cv-line" style="width:100%;background:rgba(255,255,255,.2)"></div>
+          <div class="cv-line" style="width:65%;background:rgba(255,255,255,.15)"></div>
+          <div class="cv-section-title">Technical Skills</div>
+          <div><span class="cv-tag">Product Strategy</span><span class="cv-tag">Agile</span><span class="cv-tag">Scrum</span><span class="cv-tag">SQL</span><span class="cv-tag">Jira</span><span class="cv-tag">Figma</span><span class="cv-tag">Data Analysis</span><span class="cv-tag">A/B Testing</span><span class="cv-tag">Roadmapping</span></div>
+          <div class="cv-section-title">Soft Skills</div>
+          <div><span class="cv-tag">Leadership</span><span class="cv-tag">Communication</span><span class="cv-tag">Stakeholder Mgmt</span><span class="cv-tag">Problem Solving</span></div>
+          <div class="cv-section-title">Interests</div>
+          <div class="cv-line" style="width:80%;background:rgba(255,255,255,.12)"></div>
+          <div class="cv-line" style="width:60%;background:rgba(255,255,255,.1)"></div>
+        </div>
+        <div class="cv-main">
+          <div class="cv-section-head">Professional Summary</div>
+          <div class="cv-bullet">Senior Product Manager with 8+ years driving product strategy, user growth, and cross-functional delivery across B2B SaaS platforms.</div>
+          <div class="cv-bullet">Led product launches generating $12M+ ARR, improving user retention by 34% through data-driven feature prioritization.</div>
+          <div class="cv-block" style="margin-top:14px">
+            <div class="cv-section-head">Work Experience</div>
+            <div class="cv-block-title">Senior Product Manager</div>
+            <div class="cv-block-sub">Google &bull; Mar 2021 - Present</div>
+            <div class="cv-bullet">Spearheaded product roadmap for Cloud AI suite serving 2M+ developers, increasing adoption by 42%.</div>
+            <div class="cv-bullet">Led cross-functional team of 18 engineers and designers to ship 3 major features ahead of schedule.</div>
+            <div class="cv-bullet">Implemented OKR framework across 4 product lines, improving quarterly goal achievement by 28%.</div>
+          </div>
+          <div class="cv-block">
+            <div class="cv-block-title">Product Manager</div>
+            <div class="cv-block-sub">Spotify &bull; Jan 2018 - Feb 2021</div>
+            <div class="cv-bullet">Managed discovery and delivery of personalization features reaching 180M monthly active users.</div>
+            <div class="cv-bullet">Drove 23% increase in user engagement through A/B tested recommendation algorithms.</div>
+          </div>
+          <div class="cv-block">
+            <div class="cv-section-head">Education</div>
+            <div class="cv-block-title">MBA, Business Administration</div>
+            <div class="cv-block-sub">Stanford University &bull; 2016 - 2018</div>
+          </div>
+          <div class="cv-section-head">Certifications</div>
+          <div class="cv-block-sub">Certified Scrum Product Owner (CSPO) &bull; 2020</div>
+          <div class="cv-block-sub">Google Analytics Certified &bull; 2019</div>
+        </div>
+      </div>
+    </div>
+    <div class="cv-float-badge">&#9889; Built in 47 seconds with AI</div>
+  </div>
+</div>
+</section>
+
+<!-- Trust Logos -->
+<section class="trust">
+<div class="container">
+  <div class="trust-top">
+    <div class="trust-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+    <div class="trust-rating">4.8/5</div>
+    <div class="trust-count">from 2,000+ reviews</div>
+  </div>
+  <div class="trust-label">Trusted by professionals at</div>
+  <div class="trust-logos">
+    <span>Google</span><span>Amazon</span><span>Deloitte</span><span>Microsoft</span><span>McKinsey</span><span>Meta</span>
+  </div>
+</div>
+</section>
+
+<!-- Stats -->
+<section class="stats-bar">
+<div class="container stats-grid">
+  <div class="stat-item anim"><div class="stat-num" data-count="50000">0</div><div class="stat-label">Resumes Created</div></div>
+  <div class="stat-item anim anim-d1"><div class="stat-num" data-count="120">0</div><div class="stat-label">Countries Served</div></div>
+  <div class="stat-item anim anim-d2"><div class="stat-num" data-count="98" data-suffix="%">0</div><div class="stat-label">User Satisfaction</div></div>
+  <div class="stat-item anim anim-d3"><div class="stat-num" data-count="60" data-suffix="s">0</div><div class="stat-label">Average Build Time</div></div>
+</div>
+</section>
+
+<!-- Before / After -->
+<section class="before-after" id="before-after">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">Before &amp; After</div>
+    <h2 class="section-title">See the AI Difference</h2>
+    <p class="section-desc">Watch how cloudcv.ai transforms basic input into a professional resume.</p>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-card before anim">
+      <div class="ba-label">Before</div>
+      <h4>What you type:</h4>
+      <p class="ba-text">"I worked at a company doing project stuff for 5 years. I managed people and did budgets. I have an MBA."</p>
+    </div>
+    <div class="ba-arrow anim anim-d2">
+      <div class="ba-arrow-icon"><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </div>
+    <div class="ba-card after anim anim-d3">
+      <div class="ba-label">After AI</div>
+      <h4>What cloudcv.ai generates:</h4>
+      <p class="ba-text good">"<strong>Senior Project Manager</strong> with 5+ years of cross-functional leadership experience in budget management, stakeholder coordination, and Agile delivery. Directed $12M+ portfolios across telecommunications and infrastructure, achieving <strong>95% on-time delivery</strong> and <strong>31% reduction in project delays</strong>. MBA in Project Management."</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">Features</div>
+    <h2 class="section-title">Everything You Need to <span class="gradient">Land the Job</span></h2>
+    <p class="section-desc">Our AI understands what recruiters and ATS systems look for.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card anim">
+      <div class="feature-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4c0 4-4 6-4 6s-4-2-4-6a4 4 0 014-4z"/><path d="M12 14v8M8 18h8"/></svg></div>
+      <h3>AI Content Generation</h3>
+      <p>Transform basic job details into compelling, keyword-rich professional content that reads like it was written by a career coach.</p>
+    </div>
+    <div class="feature-card anim anim-d1">
+      <div class="feature-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M9 21V9"/></svg></div>
+      <h3>Professional Templates</h3>
+      <p>Beautifully designed, ATS-friendly layouts with sidebar sections, clean typography, and perfect spacing.</p>
+    </div>
+    <div class="feature-card anim anim-d2">
+      <div class="feature-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg></div>
+      <h3>One-Click PDF Export</h3>
+      <p>Export pixel-perfect PDFs with proper page breaks, full sidebar backgrounds, and subtle page numbering.</p>
+    </div>
+    <div class="feature-card anim">
+      <div class="feature-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <h3>Built in 60 Seconds</h3>
+      <p>Answer a few questions and let AI fill everything &mdash; title, experience, skills, summary, certifications, and goals.</p>
+    </div>
+    <div class="feature-card anim anim-d1">
+      <div class="feature-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <h3>Smart Personalization</h3>
+      <p>Tailored content based on your nationality, experience level, industry, and target company or role.</p>
+    </div>
+    <div class="feature-card anim anim-d2">
+      <div class="feature-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Data Privacy</h3>
+      <p>Your data stays yours. We never share your information with third parties. Secure, encrypted, and private.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- How It Works -->
+<section class="how" id="how">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Your New Resume in <span class="gradient">3 Steps</span></h2>
+    <p class="section-desc">No templates to fill. No formatting headaches. Just answer and go.</p>
+  </div>
+  <div class="steps">
+    <div class="step anim">
+      <div class="step-num">1</div>
+      <div class="step-connector"></div>
+      <h3>Tell Us About You</h3>
+      <p>Enter your job title, nationality, and experience level. That's all we need to get started.</p>
+    </div>
+    <div class="step anim anim-d2">
+      <div class="step-num">2</div>
+      <div class="step-connector"></div>
+      <h3>AI Builds Your CV</h3>
+      <p>Our AI generates a complete resume with professional summaries, tailored experience, and relevant skills.</p>
+    </div>
+    <div class="step anim anim-d4">
+      <div class="step-num">3</div>
+      <h3>Download &amp; Apply</h3>
+      <p>Review, edit if needed, and export a pixel-perfect PDF ready for your next application.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">Loved by <span class="gradient">Professionals Worldwide</span></h2>
+    <p class="section-desc">Join thousands who landed their dream jobs with cloudcv.ai</p>
+  </div>
+  <div class="testimonials-track">
+    <div class="testimonials-slider" id="testimonialSlider">
+      <div class="testimonials-slide">
+        <div class="testimonial">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"I was struggling with my resume for weeks. cloudcv.ai generated a perfect one in under a minute. Got 3 interview calls in the first week!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#6B2FA0,#9B59B6)">S</div>
+            <div><div class="testimonial-name">Sarah Mitchell</div><div class="testimonial-role">Marketing Manager, Toronto</div></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The AI understood exactly what a senior project manager resume should look like. The ATS keywords were spot on. Landed my dream role."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#FF3B3B,#FF6B6B)">J</div>
+            <div><div class="testimonial-name">James Kimura</div><div class="testimonial-role">Project Manager, London</div></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"As a fresh graduate, I had no idea how to write a professional CV. This tool created one that looks like it was written by a career consultant."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#2D1150,#6B2FA0)">A</div>
+            <div><div class="testimonial-name">Aisha Rahman</div><div class="testimonial-role">Software Developer, Dubai</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials-slide">
+        <div class="testimonial">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Switched from Zety to cloudcv.ai — the AI content is leagues ahead. My resume feels genuinely tailored, not template-stuffed."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#10B981,#34D399)">M</div>
+            <div><div class="testimonial-name">Marco Rossi</div><div class="testimonial-role">Data Analyst, Milan</div></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Built my CV in Turkish and English simultaneously. The nationality-aware content is incredible — it knew exactly what Turkish employers want."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#F59E0B,#F97316)">E</div>
+            <div><div class="testimonial-name">Elif Yilmaz</div><div class="testimonial-role">UX Designer, Istanbul</div></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"I'm a hiring manager — when candidates use cloudcv.ai, I can tell because the formatting and content quality is consistently professional."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#3B82F6,#6366F1)">D</div>
+            <div><div class="testimonial-name">David Chen</div><div class="testimonial-role">HR Director, Singapore</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots">
+      <button class="testimonial-dot active" data-slide="0"></button>
+      <button class="testimonial-dot" data-slide="1"></button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Comparison Table -->
+<section class="compare" id="compare">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">Why Us</div>
+    <h2 class="section-title">cloudcv.ai vs <span class="gradient">The Alternatives</span></h2>
+    <p class="section-desc">See why thousands choose cloudcv.ai over doing it themselves.</p>
+  </div>
+  <table class="compare-table anim">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th class="highlight">cloudcv.ai</th>
+        <th>DIY (Word/Docs)</th>
+        <th>Hiring a Writer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Time to create</td><td class="highlight-col"><strong>~60 seconds</strong></td><td>4-8 hours</td><td>3-7 days</td></tr>
+      <tr><td>Cost</td><td class="highlight-col"><strong>Free</strong></td><td>Free</td><td>$100-500</td></tr>
+      <tr><td>ATS-optimized</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td></tr>
+      <tr><td>AI-powered content</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+      <tr><td>Professional design</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td></tr>
+      <tr><td>Instant revisions</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td></tr>
+      <tr><td>Multi-language</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td>Extra cost</td></tr>
+      <tr><td>Nationality-aware</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td>Sometimes</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, <span class="gradient">Pay-As-You-Go</span></h2>
+    <p class="section-desc">First CV generation is free. Then buy credits as you need them &mdash; no subscriptions.</p>
+  </div>
+  <div class="pricing-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="price-card anim">
+      <h3>1x Recharge</h3>
+      <div class="price" style="font-size:48px;font-weight:800">50 <span style="font-size:16px;font-weight:400">credits</span></div>
+      <div class="price-desc" style="font-size:22px;font-weight:700;color:#1a2332;margin:8px 0">$5.00</div>
+      <div style="color:#64748b;font-size:13px">$0.100 / credit</div>
+      <ul class="price-features" style="margin-top:20px">
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>~3 full CV generations</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>AI edits &amp; corrections</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>Photo enhancement</li>
+      </ul>
+      <a href="/signup" class="btn btn-outline">Get Started</a>
+    </div>
+    <div class="price-card popular anim anim-d1">
+      <div class="price-badge">Most Popular</div>
+      <h3>2x Recharge</h3>
+      <div class="price" style="font-size:48px;font-weight:800">100 <span style="font-size:16px;font-weight:400">credits</span></div>
+      <div class="price-desc" style="font-size:22px;font-weight:700;color:#1a2332;margin:8px 0">$10.00</div>
+      <div style="color:#64748b;font-size:13px">$0.100 / credit</div>
+      <ul class="price-features" style="margin-top:20px">
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>~6 full CV generations</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>AI edits &amp; corrections</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>Photo enhancement</li>
+      </ul>
+      <a href="/signup" class="btn btn-purple">Get Started</a>
+    </div>
+    <div class="price-card anim anim-d2">
+      <h3>3x Recharge</h3>
+      <div class="price" style="font-size:48px;font-weight:800">158 <span style="font-size:16px;font-weight:400">credits</span></div>
+      <div class="price-desc" style="font-size:22px;font-weight:700;color:#1a2332;margin:8px 0">$15.00</div>
+      <div style="color:#64748b;font-size:13px">$0.095 / credit</div>
+      <div style="color:#16a34a;font-size:13px;font-weight:600;margin-top:4px">+5% Bonus Credits</div>
+      <ul class="price-features" style="margin-top:20px">
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>~10 full CV generations</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>AI edits &amp; corrections</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>Photo enhancement</li>
+      </ul>
+      <a href="/signup" class="btn btn-outline">Get Started</a>
+    </div>
+    <div class="price-card anim anim-d2">
+      <h3>5x Recharge</h3>
+      <div class="price" style="font-size:48px;font-weight:800">275 <span style="font-size:16px;font-weight:400">credits</span></div>
+      <div class="price-desc" style="font-size:22px;font-weight:700;color:#1a2332;margin:8px 0">$25.00</div>
+      <div style="color:#64748b;font-size:13px">$0.091 / credit</div>
+      <div style="color:#16a34a;font-size:13px;font-weight:600;margin-top:4px">+10% Bonus Credits</div>
+      <ul class="price-features" style="margin-top:20px">
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>~17 full CV generations</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>AI edits &amp; corrections</li>
+        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l3 3 5-5"/></svg>Photo enhancement</li>
+      </ul>
+      <a href="/signup" class="btn btn-outline">Get Started</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<div class="container">
+  <div class="section-header">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is cloudcv.ai really free to use?<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="faq-a">Yes! Your first CV generation is completely free &mdash; no credit card required. After that, you buy credits as you go. No subscriptions, no hidden fees. Credits include AI content generation, PDF export, photo enhancement, and ATS scoring.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does the AI generate resume content?<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="faq-a">Our AI analyzes your job title, experience level, and industry to generate tailored professional summaries, work experience bullets with quantified achievements, and relevant skills. Content is optimized for ATS systems.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Are the resumes ATS-friendly?<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="faq-a">Absolutely. Our templates are designed to pass Applicant Tracking Systems. Clean formatting, proper heading hierarchy, and keyword-optimized content ensure your resume gets through automated screening.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I edit the AI-generated content?<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="faq-a">Of course! After AI generates your resume, you can click on any section to edit it directly. You have full control over every word. The AI gives you a great starting point that you can personalize.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What file formats can I download?<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="faq-a">Currently we support PDF export with pixel-perfect formatting, proper page breaks, and professional styling. PDF is the preferred format for job applications worldwide.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is my data secure and private?<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="faq-a">Yes. Your personal information is encrypted and stored securely. We never share your data with third parties. You can delete your account and all associated data at any time.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<div class="container">
+  <h2>Your Next Interview Starts Here</h2>
+  <p>Free to start. First resume in 60 seconds. No credit card required.</p>
+  <a href="/builder" class="btn btn-white btn-lg">Start Building Free &rarr;</a>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="container footer-inner" style="flex-direction:column;gap:20px;padding:40px 0">
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:16px">
+    <div class="footer-logo"><img src="/logo.svg" alt="CloudCV" style="height:24px;width:auto">cloudcv.ai</div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/login">Log In</a>
+    </div>
+  </div>
+  <div style="width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div class="footer-text" style="margin:0">&copy; <span id="yr"></span> cloudcv.ai. All rights reserved.</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="/terms" style="color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">Terms of Service</a>
+      <a href="/privacy" style="color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">Privacy Policy</a>
+      <a href="/refund-policy" style="color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">Refund Policy</a>
+      <a href="/cookie-policy" style="color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">Cookie Policy</a>
+      <a href="mailto:support@cloudcv.ai" style="color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">Contact</a>
+    </div>
+  </div>
+</div>
+</footer>
+
+<script>
+// Header scroll
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>20)});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth',block:'start'});document.querySelector('.nav')?.classList.remove('open')})});
+
+// Scroll animations
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+// Counter animation
+function animateCounter(el,target,suffix=''){
+  const duration=2000;const start=performance.now();
+  const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':n.toString();
+  function step(now){
+    const p=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-p,4);
+    const val=Math.round(ease*target);
+    el.textContent=(target>=1000?fmt(val):val)+suffix;
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const counterObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;const count=parseInt(el.dataset.count);const suffix=el.dataset.suffix||'';animateCounter(el,count,suffix==='s'?'s':suffix);counterObs.unobserve(el)}})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>counterObs.observe(el));
+
+// Testimonial carousel
+(function(){
+  const slider=document.getElementById('testimonialSlider');
+  const dots=document.querySelectorAll('.testimonial-dot');
+  let current=0;const total=dots.length;
+  function goTo(n){current=n;slider.style.transform=`translateX(-${n*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===n))}
+  dots.forEach(d=>d.addEventListener('click',()=>goTo(parseInt(d.dataset.slide))));
+  setInterval(()=>goTo((current+1)%total),6000);
+})();
+
+// Year
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account - CloudCV</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236B2FA0'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui' font-weight='900' font-size='20' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#6B2FA0;--purple-dark:#4A1D6E;--purple-deeper:#2D1150;--purple-light:#F3E8FF;--red:#FF3B3B;--coral:#FF6B6B}
+html{height:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;min-height:100vh;color:#1a1a2e;background:#f0edf5;display:flex;-webkit-font-smoothing:antialiased}
+
+.brand-panel{display:none;width:50%;background:linear-gradient(160deg,#2D1150 0%,#4A1D6E 40%,#6B2FA0 100%);position:relative;overflow:hidden;padding:48px}
+.brand-panel::before{content:'';position:absolute;top:-30%;right:-20%;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(155,89,182,0.15) 0%,transparent 70%)}
+.brand-panel::after{content:'';position:absolute;bottom:-20%;left:-10%;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,107,107,0.08) 0%,transparent 70%)}
+.brand-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:420px;margin:0 auto}
+.brand-logo{display:flex;align-items:center;gap:10px;margin-bottom:48px}
+.brand-logo-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center}.brand-logo-icon img{width:40px;height:auto}
+.brand-logo span{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.3px}
+.brand-title{font-size:36px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;letter-spacing:-0.5px}
+.brand-subtitle{font-size:16px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:40px}
+.brand-stats{display:flex;gap:32px;margin-bottom:40px}
+.stat-item{text-align:left}
+.stat-number{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.6);font-weight:500;margin-top:2px}
+.brand-quote{background:rgba(255,255,255,0.06);border-radius:12px;padding:20px 24px;border-left:3px solid rgba(255,255,255,0.2)}
+.brand-quote p{color:rgba(255,255,255,0.8);font-size:14px;line-height:1.6;font-style:italic;margin:0 0 8px}
+.brand-quote cite{color:rgba(255,255,255,0.5);font-size:12px;font-style:normal;font-weight:500}
+
+.form-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px}
+.form-container{width:100%;max-width:420px}
+.mobile-logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:32px}
+.mobile-logo-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center}.mobile-logo-icon img{width:36px;height:auto}
+.mobile-logo span{font-size:20px;font-weight:800;color:var(--purple-deeper);letter-spacing:-0.3px}
+.form-header{text-align:center;margin-bottom:28px}
+.form-header h1{font-size:24px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.form-header p{font-size:14px;color:#6b7280}
+.form-header .highlight{color:var(--purple);font-weight:600}
+
+.card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 6px rgba(45,17,80,0.04),0 12px 32px rgba(45,17,80,0.06)}
+
+.alert{padding:12px 16px;border-radius:10px;font-size:13px;font-weight:500;margin-bottom:16px;display:none;line-height:1.5}
+.alert.error{background:#fef2f2;color:#dc2626;border:1px solid #fecaca}
+.alert.show{display:block}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px;letter-spacing:0.1px}
+.field input,.field select{width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:'Inter',sans-serif;transition:all .2s;outline:none;color:#1a1a2e;background:#fafafa;-webkit-appearance:none}
+.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(107,47,160,0.08);background:#fff}
+.field input::placeholder{color:#9ca3af}
+.field select{cursor:pointer;background:#fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 14px center}
+.row{display:flex;gap:12px}
+.row .field{flex:1}
+
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;letter-spacing:0.2px;margin-top:4px}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 4px 14px rgba(107,47,160,0.25)}
+.btn-primary:hover{background:var(--purple-dark);box-shadow:0 6px 20px rgba(107,47,160,0.35);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+.free-badge{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 14px;margin-top:12px;font-size:12px;color:#15803d;font-weight:500}
+
+.footer{text-align:center;margin-top:24px;font-size:14px;color:#6b7280}
+.footer a{color:var(--purple);font-weight:600;text-decoration:none;transition:color .2s}
+.footer a:hover{color:var(--purple-dark);text-decoration:underline}
+
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;font-size:12px;color:#9ca3af;font-weight:500}
+
+/* Verification success overlay */
+.verify-success{text-align:center;padding:20px 0}
+.verify-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#6B2FA0,#8B3FC0);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.verify-success h3{color:#1a1a2e;font-size:18px;font-weight:700;margin-bottom:8px}
+.verify-success p{color:#6b7280;font-size:14px;line-height:1.6}
+.verify-success .email-highlight{color:var(--purple);font-weight:600}
+.verify-success .tip{color:#9ca3af;font-size:12px;margin-top:16px}
+
+@media(min-width:960px){
+  .brand-panel{display:flex;align-items:center}
+  .mobile-logo{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="brand-panel">
+  <div class="brand-content">
+    <div class="brand-logo">
+      <div class="brand-logo-icon"><img src="/logo-white.svg" alt="CloudCV"></div>
+      <span>cloudcv.ai</span>
+    </div>
+    <h2 class="brand-title">Your career<br>starts here</h2>
+    <p class="brand-subtitle">Join professionals who build ATS-optimized resumes with the power of AI. Your first CV is completely free.</p>
+    <div class="brand-stats">
+      <div class="stat-item"><div class="stat-number">5</div><div class="stat-label">AI Models</div></div>
+      <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Languages</div></div>
+      <div class="stat-item"><div class="stat-number">95%</div><div class="stat-label">ATS Score</div></div>
+    </div>
+    <div class="brand-quote">
+      <p>"CloudCV helped me land interviews at 3 top companies in just one week."</p>
+      <cite>-- Alex K., Software Engineer</cite>
+    </div>
+  </div>
+</div>
+
+<div class="form-panel">
+  <div class="form-container">
+    <div class="mobile-logo">
+      <div class="mobile-logo-icon"><img src="/logo.svg" alt="CloudCV"></div>
+      <span>cloud<span style="color:#6B2FA0">cv</span>.ai</span>
+    </div>
+    <div class="form-header">
+      <h1>Create your account</h1>
+      <p>Start building professional CVs with <span class="highlight">AI</span></p>
+    </div>
+    <div class="card">
+      <div class="alert error" id="errMsg"></div>
+      <form id="signupForm" onsubmit="doSignup(event)">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="fullName" required placeholder="e.g. Hamed Mohammadi" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" required minlength="6" placeholder="Min 6 characters" autocomplete="new-password" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" required />
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <select id="gender" required>
+              <option value="">Select...</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Create Account</button>
+        <div style="text-align:center">
+          <div class="free-badge">
+            <svg width="14" height="14" fill="#15803d" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            First CV generation is completely free
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="footer">
+      Already have an account? <a href="/login">Sign in</a>
+    </div>
+    <div class="secure">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+      256-bit SSL encrypted &middot; Your data is secure
+    </div>
+  </div>
+</div>
+
+<script>
+let signupEmail = '';
+async function doSignup(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('errMsg');
+  err.className = 'alert error';
+  btn.disabled = true;
+  btn.textContent = 'Creating account...';
+  signupEmail = document.getElementById('email').value.trim();
+
+  try {
+    const resp = await fetch('/api/signup.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: signupEmail,
+        password: document.getElementById('password').value,
+        fullName: document.getElementById('fullName').value.trim(),
+        dob: document.getElementById('dob').value,
+        gender: document.getElementById('gender').value
+      })
+    });
+    const data = await resp.json();
+    if (data.error) {
+      err.textContent = data.error;
+      err.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+      return;
+    }
+    if (data.needs_verification) {
+      document.querySelector('.card').innerHTML = '<div class="verify-success"><div class="verify-icon"><svg width="28" height="28" fill="white" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg></div><h3>Check your email</h3><p>We\'ve sent a verification link to<br><span class="email-highlight">' + signupEmail + '</span></p><p class="tip">Click the link in your email to activate your account.<br>Didn\'t receive it? Check your spam folder or <a href="/signup" style="color:#6B2FA0;font-weight:600">try again</a>.</p></div>';
+      return;
+    }
+    if (data.token) {
+      localStorage.setItem('cv_auth_token', data.token);
+      localStorage.setItem('cv_auth_user', JSON.stringify(data.user));
+      window.location.href = '/dashboard/';
+    }
+  } catch (ex) {
+    err.textContent = 'Network error. Please try again.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Create Account';
+  }
+}
+
+if (localStorage.getItem('cv_auth_token')) {
+  localStorage.removeItem('cv_auth_token');
+  localStorage.removeItem('cv_auth_user');
+}
+</script>
+</body>
+</html>
