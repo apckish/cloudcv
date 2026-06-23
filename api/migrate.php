@@ -148,6 +148,21 @@ try {
     )");
     echo "payments table ready\n";
 
+    // Create certificates table if not exists
+    $db->exec("CREATE TABLE IF NOT EXISTS certificates (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        cert_name VARCHAR(255) NOT NULL,
+        cert_number VARCHAR(100) DEFAULT '',
+        accred_number VARCHAR(100) DEFAULT '',
+        payment_id VARCHAR(255) NOT NULL,
+        status VARCHAR(50) DEFAULT 'completed',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_user_id (user_id),
+        INDEX idx_payment_id (payment_id)
+    )");
+    echo "certificates table ready\n";
+
     // Create usage_history table if not exists
     $db->exec("CREATE TABLE IF NOT EXISTS usage_history (
         id INT AUTO_INCREMENT PRIMARY KEY,

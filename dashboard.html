@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard - cloudcv.ai</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AfO1-l5uKv1uQwNu6G5GOhItUNwKKxIs6yq9kbRVpwlQdNWz99W1zXmT5mDSgqOg_pL7EOgMzH6zOigi&currency=USD"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -339,6 +339,7 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f9fafb;m
       <div class="nav-item" onclick="go('credits')"><i class="fas fa-coins"></i><span>Buy Credits</span></div>
       <div class="nav-item" onclick="go('usage')"><i class="fas fa-chart-line"></i><span>Usage History</span></div>
       <div class="nav-item" onclick="go('photos')"><i class="fas fa-camera-retro"></i><span>AI Photos</span></div>
+      <div class="nav-item" onclick="go('certificate')"><i class="fas fa-certificate"></i><span>Certificate</span></div>
       <div class="nav-label">Account</div>
       <div class="nav-item" onclick="go('profile')"><i class="fas fa-user-circle"></i><span>Profile</span></div>
       <a class="nav-item" href="#" onclick="createNewCV(); return false;"><i class="fas fa-magic"></i><span>CV Builder</span></a>
@@ -470,6 +471,48 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f9fafb;m
         </div>
       </div>
 
+      <!-- CERTIFICATE -->
+      <div class="panel" id="panel-certificate">
+        <div style="max-width:700px;margin:0 auto">
+          <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:16px;padding:28px;margin-bottom:24px;border:1px solid #f59e0b33">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+              <i class="fas fa-certificate" style="font-size:28px;color:#b45309"></i>
+              <div>
+                <h3 style="font-size:18px;font-weight:700;color:#92400e;margin:0">Professional Certificate</h3>
+                <p style="font-size:13px;color:#a16207;margin:2px 0 0">Get an official certificate with your name — $10</p>
+              </div>
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:20px;margin-bottom:16px">
+              <label style="font-size:12px;font-weight:600;color:#374151;display:block;margin-bottom:6px">Full Name (as it will appear on the certificate)</label>
+              <input type="text" id="certName" placeholder="e.g. John Smith" style="width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;outline:none;box-sizing:border-box" oninput="updateCertPreview()" />
+            </div>
+            <!-- Certificate Preview -->
+            <div style="position:relative;width:100%;margin-bottom:16px;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15)">
+              <img src="/assets/cert-template.png" style="width:100%;display:block" id="certTemplateImg" />
+              <div id="certNameOverlay" style="position:absolute;top:14.5%;left:5%;width:90%;text-align:center;font-size:3.1vw;font-weight:700;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;pointer-events:none"></div>
+              <div id="certDateOverlay" style="position:absolute;top:84.2%;left:4%;font-size:1.75vw;font-weight:700;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;pointer-events:none"></div>
+              <div id="certAccredOverlay" style="position:absolute;top:84.2%;right:5%;font-size:1.75vw;font-weight:700;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;pointer-events:none;text-align:right"></div>
+              <div id="certIssueDateOverlay" style="position:absolute;top:96.2%;left:4%;font-size:1.4vw;font-weight:700;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;pointer-events:none"></div>
+              <div id="certNumOverlay" style="position:absolute;top:97.8%;left:4%;font-size:0.7vw;font-weight:700;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;pointer-events:none"></div>
+            </div>
+            <!-- Payment -->
+            <div id="certPaySection">
+              <div style="display:flex;gap:10px;margin-bottom:12px">
+                <button class="pay-btn pp" onclick="certPayPayPal()" id="certPpBtn" style="flex:1;padding:12px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s"><i class="fab fa-paypal" style="color:#003087;font-size:18px"></i> PayPal — $10</button>
+                <button class="pay-btn cr" onclick="certPayCrypto()" id="certCrBtn" style="flex:1;padding:12px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s"><i class="fab fa-bitcoin" style="color:#f7931a;font-size:18px"></i> Crypto — $10</button>
+              </div>
+              <div id="cert-paypal-container"></div>
+              <div class="pay-msg hide" id="certPayMsg" style="padding:12px 16px;border-radius:8px;font-size:13px;margin-top:14px;display:none"></div>
+            </div>
+          </div>
+          <!-- Purchased certificates list -->
+          <div id="certList" style="display:none">
+            <h3 style="font-size:16px;font-weight:700;color:#1f2937;margin-bottom:12px"><i class="fas fa-list" style="margin-right:6px;color:#6B2FA0"></i> My Certificates</h3>
+            <div id="certListBody"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- PROFILE -->
       <div class="panel" id="panel-profile">
         <div class="profile-card">
@@ -511,6 +554,7 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f9fafb;m
   <div class="mobile-nav-item" onclick="go('credits')"><i class="fas fa-coins"></i>Credits</div>
   <div class="mobile-nav-item" onclick="go('usage')"><i class="fas fa-chart-line"></i>Usage</div>
   <div class="mobile-nav-item" onclick="go('photos')"><i class="fas fa-camera-retro"></i>Photos</div>
+  <div class="mobile-nav-item" onclick="go('certificate')"><i class="fas fa-certificate"></i>Cert</div>
   <div class="mobile-nav-item" onclick="go('profile')"><i class="fas fa-user-circle"></i>Profile</div>
 </div>
 
@@ -660,7 +704,7 @@ document.getElementById('userAvatar').textContent = initials;
 document.getElementById('sidebarName').textContent = user.fullName || 'User';
 document.getElementById('sidebarEmail').textContent = user.email || '';
 
-const titles = { cvs: ['My CVs', 'Manage your resumes and cover letters'], credits: ['Buy Credits', 'Power up your AI-assisted CV building'], usage: ['Usage History', 'Track your AI credit consumption'], photos: ['AI Photos', 'Enhance and manage your professional photos'], profile: ['Profile Settings', 'Update your personal information'] };
+const titles = { cvs: ['My CVs', 'Manage your resumes and cover letters'], credits: ['Buy Credits', 'Power up your AI-assisted CV building'], usage: ['Usage History', 'Track your AI credit consumption'], photos: ['AI Photos', 'Enhance and manage your professional photos'], certificate: ['Certificate', 'Get your professional certificate'], profile: ['Profile Settings', 'Update your personal information'] };
 
 function go(tab) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -675,6 +719,7 @@ function go(tab) {
   if (tab === 'usage') loadUsage();
   if (tab === 'photos') loadMyPhotos();
   if (tab === 'profile') loadProfile();
+  if (tab === 'certificate') loadCertificates();
   localStorage.setItem('cv_dash_tab', tab);
 }
 
@@ -1632,6 +1677,163 @@ async function deleteMyPhoto(id) {
     const r = await fetch(API + '/user-photos.php?action=delete', { method: 'POST', headers: H, body: JSON.stringify({ id }) });
     const d = await r.json();
     if (d.success) loadMyPhotos();
+  } catch(e) {}
+}
+
+// ── Certificate ──
+function getCertDate() {
+  const d = new Date();
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+function getCertNumber() {
+  const user = JSON.parse(localStorage.getItem('cv_auth_user') || '{}');
+  return 'CCV-' + (user.id || '0').toString().padStart(5, '0') + '-' + Date.now().toString(36).toUpperCase();
+}
+function getAccredNumber() {
+  return 'ACC-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+let certNum = getCertNumber();
+let accredNum = getAccredNumber();
+
+function updateCertPreview() {
+  const name = document.getElementById('certName').value.trim();
+  document.getElementById('certNameOverlay').textContent = name;
+  document.getElementById('certDateOverlay').textContent = getCertDate();
+  document.getElementById('certAccredOverlay').textContent = accredNum;
+  document.getElementById('certIssueDateOverlay').textContent = getCertDate();
+  document.getElementById('certNumOverlay').textContent = certNum;
+}
+// Initialize preview fields on load
+setTimeout(updateCertPreview, 500);
+
+function showCertMsg(type, msg) {
+  const el = document.getElementById('certPayMsg');
+  el.style.display = 'flex';
+  el.style.alignItems = 'center';
+  el.style.gap = '8px';
+  el.style.background = type === 'ok' ? '#f0fdf4' : type === 'err' ? '#fef2f2' : '#eff6ff';
+  el.style.color = type === 'ok' ? '#166534' : type === 'err' ? '#dc2626' : '#1d4ed8';
+  el.innerHTML = '<i class="fas fa-' + (type === 'ok' ? 'check-circle' : type === 'err' ? 'exclamation-circle' : 'info-circle') + '"></i> ' + msg;
+}
+
+function certPayPayPal() {
+  const name = document.getElementById('certName').value.trim();
+  if (!name) { showCertMsg('err', 'Please enter your full name first'); return; }
+  document.getElementById('cert-paypal-container').innerHTML = '';
+  paypal.Buttons({
+    createOrder: async () => {
+      const r = await fetch(API + '/payment.php?action=cert-paypal-create', { method: 'POST', headers: H, body: JSON.stringify({ name }) });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error);
+      return d.orderID;
+    },
+    onApprove: async (data) => {
+      const r = await fetch(API + '/payment.php?action=cert-paypal-capture', { method: 'POST', headers: H, body: JSON.stringify({ orderID: data.orderID, name, cert_number: certNum, accred_number: accredNum }) });
+      const d = await r.json();
+      if (d.success) {
+        showCertMsg('ok', 'Payment successful! Generating your certificate...');
+        setTimeout(() => downloadCertPDF(name, certNum, accredNum), 1000);
+        certNum = getCertNumber(); accredNum = getAccredNumber();
+        loadCertificates();
+      } else showCertMsg('err', d.error || 'Payment failed');
+    },
+    onError: (e) => showCertMsg('err', 'PayPal error: ' + e.message)
+  }).render('#cert-paypal-container');
+}
+
+async function certPayCrypto() {
+  const name = document.getElementById('certName').value.trim();
+  if (!name) { showCertMsg('err', 'Please enter your full name first'); return; }
+  document.getElementById('certCrBtn').disabled = true;
+  document.getElementById('certCrBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+  try {
+    const r = await fetch(API + '/payment.php?action=cert-crypto-create', { method: 'POST', headers: H, body: JSON.stringify({ name, cert_number: certNum, accred_number: accredNum }) });
+    const d = await r.json();
+    if (d.invoice_url) {
+      showCertMsg('info', 'Redirecting to crypto payment...');
+      window.open(d.invoice_url, '_blank');
+      showCertMsg('ok', 'Complete the crypto payment. Your certificate will be available once payment is confirmed. Refresh this page to check.');
+    } else showCertMsg('err', d.error || 'Failed to create crypto payment');
+  } catch(e) { showCertMsg('err', 'Network error'); }
+  document.getElementById('certCrBtn').disabled = false;
+  document.getElementById('certCrBtn').innerHTML = '<i class="fab fa-bitcoin" style="color:#f7931a;font-size:18px"></i> Crypto — $10';
+}
+
+async function downloadCertPDF(certName, savedCertNum, savedAccredNum) {
+  const img = document.getElementById('certTemplateImg');
+  const { jsPDF } = window.jspdf;
+  const canvas = document.createElement('canvas');
+  const imgEl = new Image();
+  imgEl.crossOrigin = 'anonymous';
+  imgEl.src = img.src;
+  await new Promise(r => { imgEl.onload = r; if (imgEl.complete) r(); });
+  const W = imgEl.naturalWidth;   // 1427
+  const H = imgEl.naturalHeight;  // 2027
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(imgEl, 0, 0);
+
+  // Scale factor: image is ~210mm wide at print; pt→px ≈ W/210 * 25.4/72 ≈ 2.4
+  const S = W / 595; // 595 is A4 width in points, so S converts pt to image px
+
+  // Name — Arial Bold 44pt, centered
+  ctx.font = 'bold ' + Math.round(44 * S) + 'px Arial, Helvetica, sans-serif';
+  ctx.fillStyle = '#1a1a2e';
+  ctx.textAlign = 'center';
+  ctx.fillText(certName, W / 2, H * 0.17);
+
+  // Date of Award — Arial Bold 25pt, left area
+  const dateStr = getCertDate();
+  ctx.font = 'bold ' + Math.round(25 * S) + 'px Arial, Helvetica, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(dateStr, W * 0.04, H * 0.862);
+
+  // Accreditation Number — Arial Bold 25pt, right area
+  const accred = savedAccredNum || accredNum;
+  ctx.textAlign = 'right';
+  ctx.fillText(accred, W * 0.96, H * 0.862);
+
+  // Date of Issue — Arial Bold 20pt, bottom-left
+  ctx.font = 'bold ' + Math.round(20 * S) + 'px Arial, Helvetica, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(dateStr, W * 0.04, H * 0.968);
+
+  // Certificate Number — Arial Bold 10pt, bottom-left below date of issue
+  const cNum = savedCertNum || certNum;
+  ctx.font = 'bold ' + Math.round(10 * S) + 'px Arial, Helvetica, sans-serif';
+  ctx.fillText(cNum, W * 0.04, H * 0.983);
+
+  // Create PDF (A4 portrait)
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pdfW = 210;
+  const pdfH = (H / W) * pdfW;
+  pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pdfW, Math.min(pdfH, 297));
+  pdf.save('CloudCV-Certificate-' + certName.replace(/\s+/g, '_') + '.pdf');
+}
+
+async function loadCertificates() {
+  try {
+    const r = await fetch(API + '/payment.php?action=cert-list', { headers: H });
+    const d = await r.json();
+    const certs = d.certificates || [];
+    const listEl = document.getElementById('certList');
+    const bodyEl = document.getElementById('certListBody');
+    if (certs.length === 0) { listEl.style.display = 'none'; return; }
+    listEl.style.display = '';
+    bodyEl.innerHTML = certs.map(c => {
+      const cn = esc(c.cert_name).replace(/'/g, "\\'");
+      const cnum = esc(c.cert_number || '').replace(/'/g, "\\'");
+      const anum = esc(c.accred_number || '').replace(/'/g, "\\'");
+      return `
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 18px;margin-bottom:8px">
+        <div>
+          <div style="font-weight:600;font-size:14px;color:#1f2937"><i class="fas fa-certificate" style="color:#f59e0b;margin-right:6px"></i>${esc(c.cert_name)}</div>
+          <div style="font-size:11px;color:#9ca3af;margin-top:2px">${new Date(c.created_at).toLocaleDateString()} · ${esc(c.cert_number || '')}</div>
+        </div>
+        <button onclick="downloadCertPDF('${cn}','${cnum}','${anum}')" style="padding:8px 16px;background:linear-gradient(135deg,#6B2FA0,#8B3FC0);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit"><i class="fas fa-download" style="margin-right:4px"></i> Download PDF</button>
+      </div>`;
+    }).join('');
   } catch(e) {}
 }
 </script>
